@@ -21,6 +21,7 @@ const Header: React.FC<HeaderProps> = ({ setView, onOpenApplyNow, colleges }) =>
         { name: 'Events', view: { page: 'events' } as const },
         { name: 'Blog', view: { page: 'blog' } as const },
         { name: 'Compare', view: { page: 'compare' } as const },
+        { name: 'Registration', view: { page: 'registration' } as const },
     ];
 
     const searchResults = useMemo(() => {

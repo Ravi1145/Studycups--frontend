@@ -49,7 +49,10 @@ export type View =
   | { page: 'detail', collegeId: number }
   | { page: 'blog-detail', postId: number }
   | { page: 'course-detail', courseName: string }
-  | { page: 'exam-detail', examId: number };
+  | { page: 'exam-detail', examId: number }
+  | { page: 'privacy' }
+  | { page: 'terms' }
+  | { page: 'registration' };
 
 
 export interface Exam {

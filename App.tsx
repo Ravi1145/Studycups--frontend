@@ -14,6 +14,9 @@ import AIAssistant from './components/AIAssistant';
 import CourseDetailPage from './pages/CourseDetailPage';
 import ExamDetailPage from './pages/ExamDetailPage';
 import EventsPage from './pages/EventsPage';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsAndConditions from './pages/TermsAndConditions';
+import RegistrationPage from './pages/RegistrationPage';
 
 import { COLLEGES_DATA } from './constants';
 import type { View, College } from './types';
@@ -86,6 +89,12 @@ function App() {
         return <CourseDetailPage courseName={view.courseName} allColleges={COLLEGES_DATA} setView={setView} />;
       case 'exam-detail':
         return <ExamDetailPage examId={view.examId} setView={setView} />;
+      case 'privacy':
+        return <PrivacyPolicy setView={setView} />;
+      case 'terms':
+        return <TermsAndConditions setView={setView} />;
+      case 'registration':
+        return <RegistrationPage setView={setView} />;
       default:
         return <HomePage setView={setView} colleges={COLLEGES_DATA} onOpenApplyNow={() => setIsApplyNowOpen(true)} />;
     }
@@ -97,7 +106,7 @@ function App() {
       <main className="flex-grow">
         {renderContent()}
       </main>
-      <Footer />
+      <Footer setView={setView} />
       <ApplyNowModal
         isOpen={isApplyNowOpen}
         onClose={() => setIsApplyNowOpen(false)}

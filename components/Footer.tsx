@@ -1,6 +1,11 @@
 import React from 'react';
+import type { View } from '../types';
 
-const Footer: React.FC = () => {
+interface FooterProps {
+    setView: (view: View) => void;
+}
+
+const Footer: React.FC<FooterProps> = ({ setView }) => {
     const sections = {
         'Top Colleges': ['MBA', 'B.Tech', 'MBBS', 'Design', 'Law'],
         'Top Courses': ['B.Tech', 'BBA', 'LLB', 'MBBS', 'B.Com'],
@@ -38,6 +43,17 @@ const Footer: React.FC = () => {
                             </ul>
                         </div>
                     ))}
+                    <div>
+                        <h3 className="font-bold text-lg mb-4 text-slate-200">Legal</h3>
+                        <ul className="space-y-3">
+                            <li>
+                                <button onClick={() => setView({ page: 'privacy' })} className="text-slate-300 hover:text-[--accent-orange] transition-colors duration-300">Privacy Policy</button>
+                            </li>
+                            <li>
+                                <button onClick={() => setView({ page: 'terms' })} className="text-slate-300 hover:text-[--accent-orange] transition-colors duration-300">Terms & Conditions</button>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
                 <div className="mt-12 border-t border-slate-600 pt-8 flex flex-col md:flex-row justify-between items-center">
                     <p className="text-slate-400 text-sm">&copy; {new Date().getFullYear()} StudyCups Education. All Rights Reserved.</p>
